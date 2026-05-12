@@ -12,16 +12,20 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from .env file
+load_dotenv(BASE_DIR / 'restaurantproject' / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-&7tj2#_64!)5^h6dz=lt&x$5fh02u7mq*z^4^^w1641uhf)g1*'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -63,6 +67,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'myapp.context_processors.google_maps_api_key',
             ],
         },
     },
@@ -126,21 +131,10 @@ LOGOUT_REDIRECT_URL = '/'
 
 # M-Pesa integration settings
 # Replace callback URL with your publicly accessible HTTPS URL when deploying.
-MPESA_CONSUMER_KEY = os.environ.get(
-    'MPESA_CONSUMER_KEY',
-    'zrHzuz4qNX5FXtsA97zteHVoJGYTLzxmwpc32GyAzE2RJe1P'
-)
-MPESA_CONSUMER_SECRET = os.environ.get(
-    'MPESA_CONSUMER_SECRET',
-    'HpUOuqGwGK3JZkmOiMfAoBMYGeiVV6J0FstgsscWhiAfN11l3cXxB7L3SrI3qer4'
-)
-MPESA_SHORTCODE = os.environ.get('MPESA_SHORTCODE', '174379')
-MPESA_PASSKEY = os.environ.get(
-    'MPESA_PASSKEY',
-    'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
-)
-MPESA_CALLBACK_URL = os.environ.get(
-    'MPESA_CALLBACK_URL',
-    'https://your-public-domain.com/mpesa/callback/'
-)
+MPESA_CONSUMER_KEY = os.environ.get('MPESA_CONSUMER_KEY')
+MPESA_CONSUMER_SECRET = os.environ.get('MPESA_CONSUMER_SECRET')
+MPESA_SHORTCODE = os.environ.get('MPESA_SHORTCODE')
+MPESA_PASSKEY = os.environ.get('MPESA_PASSKEY')
+MPESA_CALLBACK_URL = os.environ.get('MPESA_CALLBACK_URL')
 MPESA_ENV = os.environ.get('MPESA_ENV', 'sandbox')  # sandbox or production
+GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY')
