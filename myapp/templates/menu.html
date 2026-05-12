@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu - Feane Restaurant{% endblock %}
+
+{% block content %}
+<section class="food_section layout_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <h2 style="text-align: center; color: #d49558; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 30px;">Our Menu</h2>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if menu_items %}
+            <div class="row">
+                {% for item in menu_items %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card shadow-lg border-0" style="background: rgba(255, 255, 255, 0.95); border-radius: 12px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                            <div class="card-body p-0">
+                                <div class="menu-item-image" style="background: linear-gradient(135deg, #d49558, #c67c47); color: white; padding: 30px; text-align: center; min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fa fa-utensils" style="font-size: 4rem; opacity: 0.5;"></i>
+                                </div>
+                                <div style="padding: 20px;">
+                                    <h5 style="color: #333; margin-bottom: 10px; font-weight: 600;">{{ item.name }}</h5>
+                                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 15px; min-height: 50px;">{{ item.description|truncatewords:15 }}</p>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e0e0e0; padding-top: 15px;">
+                                        <span style="color: #d49558; font-size: 1.5rem; font-weight: bold;">${{ item.price|floatformat:2 }}</span>
+                                        <form method="post" action="{% url 'add_to_cart' item.id %}" style="display: inline;">
+                                            {% csrf_token %}
+                                            <div style="display: flex; gap: 5px; align-items: center;">
+                                                <input type="number" name="quantity" value="1" min="1" class="form-control" style="width: 60px; border: 1px solid #d49558; border-radius: 4px; padding: 6px;">
+                                                <button type="submit" class="btn btn-sm" style="background: linear-gradient(135deg, #d49558, #c67c47); color: white; border: none; border-radius: 4px; padding: 6px 12px;">
+                                                    <i class="fa fa-shopping-cart"></i> Add
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card text-center" style="background: rgba(255, 255, 255, 0.95); border: 2px solid #d49558; border-radius: 8px; padding: 40px;">
+                        <h3 style="color: #333; margin-bottom: 15px;">No items available</h3>
+                        <p style="color: #666;">Please check back soon for our delicious menu items!</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

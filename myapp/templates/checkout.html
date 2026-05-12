@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - Feane Restaurant{% endblock %}
+
+{% block content %}
+<section class="cart_section layout_padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <h1 style="color: #d49558; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 30px;">Checkout</h1>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="card" style="background: rgba(255, 255, 255, 0.95); border: 2px solid #d49558; border-radius: 8px; padding: 25px;">
+                    <h3 style="color: #333; margin-bottom: 20px;">Order Summary</h3>
+                    <div style="margin-bottom: 20px;">
+                        {% for item in cart_items %}
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #666;">{{ item.menu_item.name }} x {{ item.quantity }}</span>
+                                <span style="color: #333; font-weight: 600;">${{ item.get_total|floatformat:2 }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <hr style="border-color: #d49558;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 25px;">
+                        <span style="color: #333; font-weight: bold; font-size: 1.2rem;">Total:</span>
+                        <span style="color: #d49558; font-weight: bold; font-size: 1.2rem;">${{ total|floatformat:2 }}</span>
+                    </div>
+
+                    <form method="post" action="{% url 'checkout' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="phone" class="form-label" style="font-weight: 600; color: #333;">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="2547XXXXXXXX" required style="border: 1px solid #d49558;">
+                            <div class="form-text" style="color: #666;">Enter the phone number registered with M-Pesa in this format: <strong>2547XXXXXXXX</strong>.</div>
+                        </div>
+
+                        {% if not mpesa_configured %}
+                            <div class="alert alert-warning" role="alert">
+                                M-Pesa is not fully configured. Add M-Pesa credentials to <code>settings.py</code> or environment variables to enable payment.
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn" style="width: 100%; background: linear-gradient(135deg, #d49558, #c67c47); color: white; padding: 12px; border-radius: 8px; border: none; font-weight: 600;">
+                            Pay with M-Pesa
+                        </button>
+                    </form>
+
+                    <div class="mt-3 text-muted" style="font-size: 0.95rem;">
+                        Callback URL: {{ callback_url }}
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="{% url 'cart' %}" class="btn" style="background-color: #d49558; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">
+                        Back to Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

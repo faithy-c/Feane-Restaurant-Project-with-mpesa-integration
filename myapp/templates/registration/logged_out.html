@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Logged Out - Feane Restaurant{% endblock %}
+
+{% block content %}
+<section class="logout_section layout_padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg border-0" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+                    <div class="card-body p-5 text-center">
+                        <i class="fa fa-check-circle" style="font-size: 4rem; color: #d49558; margin-bottom: 20px;"></i>
+                        <h2 class="mb-4" style="color: #d49558; font-family: 'Dancing Script', cursive; font-size: 2.5rem;">Logged Out Successfully</h2>
+                        <p class="mb-4" style="color: #666; font-size: 1.1rem;">Thank you for visiting Feane Restaurant. You have been successfully logged out.</p>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'login' %}" class="btn btn-lg"
+                               style="background: linear-gradient(135deg, #d49558, #c67c47); border: none; color: white; padding: 12px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; transition: all 0.3s ease;">
+                                Sign In Again
+                            </a>
+                            <a href="{% url 'index' %}" class="btn btn-outline-secondary btn-lg">
+                                Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

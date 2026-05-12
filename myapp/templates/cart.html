@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shopping Cart - Feane Restaurant{% endblock %}
+
+{% block content %}
+<section class="cart_section layout_padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 style="color: #d49558; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 30px;">Your Cart</h1>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% if cart_items %}
+                    <div class="table-responsive">
+                        <table class="table" style="border: 2px solid #d49558;">
+                            <thead style="background-color: #d49558; color: white;">
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart_items %}
+                                    <tr style="border-bottom: 1px solid #e0e0e0;">
+                                        <td style="color: #333; font-weight: 500;">{{ item.menu_item.name }}</td>
+                                        <td style="color: #d49558; font-weight: 600;">${{ item.menu_item.price|floatformat:2 }}</td>
+                                        <td>
+                                            <form method="post" action="{% url 'update_cart' item.id %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <div class="input-group" style="width: 100px;">
+                                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control" style="border: 1px solid #d49558;">
+                                                    <button type="submit" class="btn btn-sm" style="background-color: #d49558; color: white; border: 1px solid #d49558;">Update</button>
+                                                </div>
+                                            </form>
+                                        </td>
+                                        <td style="color: #d49558; font-weight: 600;">${{ item.get_total|floatformat:2 }}</td>
+                                        <td>
+                                            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm btn-danger" style="background-color: #c67c47; border: none;">Remove</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <a href="{% url 'menu' %}" class="btn" style="background-color: #d49558; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">
+                                Continue Shopping
+                            </a>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="card" style="background: rgba(255, 255, 255, 0.95); border: 2px solid #d49558; border-radius: 8px; padding: 20px;">
+                                <h3 style="color: #333; margin-bottom: 15px;">Order Summary</h3>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                    <span style="color: #666;">Subtotal:</span>
+                                    <span style="color: #333; font-weight: 600;">${{ total|floatformat:2 }}</span>
+                                </div>
+                                <hr style="border-color: #d49558;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                    <span style="color: #333; font-weight: bold; font-size: 1.2rem;">Total:</span>
+                                    <span style="color: #d49558; font-weight: bold; font-size: 1.2rem;">${{ total|floatformat:2 }}</span>
+                                </div>
+                                <a href="{% url 'checkout' %}" class="btn" style="width: 100%; background: linear-gradient(135deg, #d49558, #c67c47); color: white; padding: 12px; border-radius: 8px; text-decoration: none; border: none; font-weight: 600;">
+                                    Proceed to Payment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="card text-center" style="background: rgba(255, 255, 255, 0.95); border: 2px solid #d49558; border-radius: 8px; padding: 40px;">
+                        <i class="fa fa-shopping-cart" style="font-size: 3rem; color: #d49558; margin-bottom: 20px;"></i>
+                        <h3 style="color: #333; margin-bottom: 15px;">Your cart is empty</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Start adding delicious items to your cart!</p>
+                        <a href="{% url 'menu' %}" class="btn" style="background: linear-gradient(135deg, #d49558, #c67c47); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; border: none; font-weight: 600; display: inline-block;">
+                            Browse Menu
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
